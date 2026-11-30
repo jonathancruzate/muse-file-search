@@ -24,7 +24,7 @@ per-mailbox coverage (count, earliest/latest indexed date, watermark).
 ## Refresh
 
 ```sh
-python3 ~/workspace/file-search/build_index.py
+python3 <workspace>/file-search/build_index.py
 ```
 
 Rebuilds every file surface from scratch and refreshes email
@@ -37,12 +37,12 @@ manifest with the reason, and the rest still build.
 ## Search
 
 ```sh
-~/workspace/file-search/find-file.sh "Cover Letter"
-~/workspace/file-search/find-file.sh "Tax Return"
-~/workspace/file-search/find-file.sh "invoice" --regex
-~/workspace/file-search/find-file.sh "PSEG" --live     # live CLI/connector fallback
-~/workspace/file-search/find-file.sh "beach sunset" --photos  # + live Google Photos semantic search
-~/workspace/file-search/find-file.sh "standup" --content  # also rg local file contents
+<workspace>/file-search/find-file.sh "Cover Letter"
+<workspace>/file-search/find-file.sh "Tax Return"
+<workspace>/file-search/find-file.sh "invoice" --regex
+<workspace>/file-search/find-file.sh "PSEG" --live     # live CLI/connector fallback
+<workspace>/file-search/find-file.sh "beach sunset" --photos  # + live Google Photos semantic search
+<workspace>/file-search/find-file.sh "standup" --content  # also rg local file contents
 ```
 
 - Query is a case-insensitive substring by default; regex when the query

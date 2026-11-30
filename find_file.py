@@ -2,7 +2,7 @@
 """find_file.py — zero-token universal cached search over your file surfaces.
 
 Searches prebuilt JSONL indexes in hidden_files/ (local, Google Drive,
-OneDrive, Dropbox, Google Keep, Google Photos metadata, email headers).
+OneDrive, Google Keep, Google Photos metadata, email headers).
 No model calls, no network in warm mode. --live adds CLI/connector
 fallbacks on a miss; --photos always adds a live Google Photos semantic
 search (people, places, things, dates, text in images).
@@ -12,10 +12,10 @@ from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IDX = os.path.join(HERE, "hidden_files")
-SURFACE_ORDER = ["local", "drive", "onedrive", "dropbox", "keep", "photos", "email"]
+SURFACE_ORDER = ["local", "drive", "onedrive", "keep", "photos", "email"]
 SURFACE_TITLES = {
     "local": "LOCAL", "drive": "GOOGLE DRIVE", "onedrive": "ONEDRIVE",
-    "dropbox": "DROPBOX", "keep": "GOOGLE KEEP", "photos": "GOOGLE PHOTOS",
+    "keep": "GOOGLE KEEP", "photos": "GOOGLE PHOTOS",
     "email": "EMAIL",
 }
 PHOTOS_CONNECTOR_DIR = os.environ.get(
@@ -368,7 +368,7 @@ def main():
 
     if total == 0 and not a.content:
         print(f'No matches for "{a.query}" across local, Drive, OneDrive, '
-              f'Dropbox, Keep, Photos, email indexes.')
+              f'Keep, Photos, email indexes.')
         return
 
     for surf in SURFACE_ORDER:
